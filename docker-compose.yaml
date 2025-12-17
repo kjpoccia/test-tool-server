@@ -1,0 +1,23 @@
+services:
+
+  test-tool-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: test-tool-server
+    ports:
+      - "8002:8002"
+    networks:
+      - expnet
+    restart: always
+    volumes:
+      - .:/app
+    command: ["test_tool_server.py"]
+
+volumes:
+  test-tool-server-data: {}
+
+networks:
+  expnet:
+    name: expnet
+    external: true
